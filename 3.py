@@ -1,14 +1,9 @@
-while True:
-    n = int(input("Введите число: "))
-    i = 1
-    found = False
-    while i * i <= n:
-        if i * i == n:
-            found = True
-            break
-        i += 1
-    if found:
-        print(f"Вы молодец, введенное число является полным квадратом {i}")
-        break
-    else:
-        print("Введенное Вами число не является полным квадратом, введите другое")
+word = ""
+with open("input.txt", "r", encoding="utf-8") as fin:
+    for line in fin:
+        line = line.rstrip("\r\n")
+        if line:
+            word += line[0]
+
+with open("output.txt", "w", encoding="utf-8") as fout:
+    fout.write(word)

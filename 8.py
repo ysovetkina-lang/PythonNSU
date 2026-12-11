@@ -1,7 +1,11 @@
-n = int(input())
-k = 0
-p = 1
-while p < n:
-    p = p * 2
-    k += 1
-print(k)
+days_in_month = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+with open("input.txt", "r", encoding="utf-8") as fin:
+    steps = [int(x) for x in fin.read().split()]
+
+with open("output.txt", "w", encoding="utf-8") as fout:
+    start = 0
+    for days in days_in_month:
+        average = sum(steps[start:start + days]) / days
+        fout.write(f"{average}\n")
+        start += days
